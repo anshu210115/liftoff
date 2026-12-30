@@ -1,0 +1,14 @@
+<svg width="1200" height="295" viewBox="0 0 1200 295" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="295" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="white" stop-opacity="0.35"/>
+<stop offset="1" stop-color="white" stop-opacity="0.04"/>
+</linearGradient>
+<mask id="fadeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="295">
+<rect width="1200" height="295" fill="url(#fade)"/>
+</mask>
+</defs>
+<g mask="url(#fadeMask)">
+<text x="600" y="270" text-anchor="middle" textLength="1160" lengthAdjust="spacingAndGlyphs" font-family="Inter Display, Inter, Arial, Helvetica, sans-serif" font-size="340" font-weight="700" letter-spacing="-10" fill="white">Liftoff</text>
+</g>
+</svg>

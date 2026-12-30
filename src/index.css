@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: Interdisplay;
+  src:
+    url('/fonts/6b11577d58aaaab18e9e6277_InterDisplay-Light.woff2') format('woff2'),
+    url('/fonts/6b11577d58aaaab18e9e6277_InterDisplay-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: Interdisplay;
+  src:
+    url('/fonts/6b11577da1e0afc69bc621ab_InterDisplay-Regular.woff2') format('woff2'),
+    url('/fonts/6b11577da1e0afc69bc621ab_InterDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Interdisplay;
+  src:
+    url('/fonts/6b11577d7d6578cc04a8e214_InterDisplay-Medium.woff2') format('woff2'),
+    url('/fonts/6b11577d7d6578cc04a8e214_InterDisplay-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Interdisplay;
+  src:
+    url('/fonts/6b11577dc0b4ff593f94cf72_InterDisplay-SemiBold.woff2') format('woff2'),
+    url('/fonts/6b11577dc0b4ff593f94cf72_InterDisplay-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Interdisplay;
+  src:
+    url('/fonts/6b11577d39e407d7ca852007_InterDisplay-Bold.woff2') format('woff2'),
+    url('/fonts/6b11577d39e407d7ca852007_InterDisplay-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Interdisplay;
+  src:
+    url('/fonts/6b11577d39e407d7ca851ff8_InterDisplay-Black.woff2') format('woff2'),
+    url('/fonts/6b11577d39e407d7ca851ff8_InterDisplay-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* Arial, resized to take up the same space as Inter Display, so text doesn't jump when the real font arrives. */
+@font-face {
+  font-family: InterdisplayFallback;
+  src: local('Arial');
+  font-weight: 100 400;
+  size-adjust: 97.47%;
+  ascent-override: 99.52%;
+  descent-override: 24.62%;
+}
+@font-face {
+  font-family: InterdisplayFallback;
+  src: local('Arial');
+  font-weight: 500;
+  size-adjust: 99.6%;
+  ascent-override: 97.39%;
+  descent-override: 24.1%;
+}
+@font-face {
+  font-family: InterdisplayFallback;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  size-adjust: 94.12%;
+  ascent-override: 103.06%;
+  descent-override: 25.5%;
+}
+
+@layer base {
+  /* Design tokens. They change per breakpoint exactly like the original template. */
+  :root {
+    --fs-body: 16px;
+    --fs-body-l: 18px;
+    --fs-body-s: 14px;
+    --fs-h1: 58px;
+    --fs-h2: 48px;
+    --fs-h3: 38px;
+    --fs-h4: 28px;
+    --fs-h5: 24px;
+    --fs-h6: 20px;
+
+    --g1: 2px;
+    --g2: 4px;
+    --g3: 6px;
+    --g4: 8px;
+    --g5: 10px;
+    --g6: 12px;
+    --g7: 16px;
+    --g8: 20px;
+    --g9: 24px;
+    --g10: 30px;
+    --g11: 32px;
+    --g12: 40px;
+    --gc: 20px;
+
+    --sc: 64px;
+    --sl: 150px;
+    --sm: 120px;
+    --ss: 60px;
+    --ci: 15px;
+
+    --r1: 5px;
+    --r2: 10px;
+    --r3: 40px;
+    --rc: 12px;
+  }
+
+  @media (max-width: 991px) {
+    :root {
+      --fs-body-l: 16px;
+      --fs-h1: 48px;
+      --fs-h2: 40px;
+      --sl: 140px;
+      --sm: 80px;
+      --ss: 40px;
+      --sc: 60px;
+      --gc: 15px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --fs-h1: 38px;
+      --fs-h2: 30px;
+      --fs-h3: 28px;
+      --fs-h4: 24px;
+      --fs-h5: 22px;
+      --sl: 120px;
+      --sm: 60px;
+      --ss: 30px;
+      --sc: 50px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    :root {
+      --fs-body: 14px;
+      --fs-body-l: 14px;
+      --fs-h1: 32px;
+      --fs-h2: 26px;
+      --fs-h3: 24px;
+      --fs-h4: 22px;
+      --fs-h5: 20px;
+      --fs-h6: 18px;
+      --sl: 100px;
+      --sm: 40px;
+      --ss: 20px;
+      --sc: 40px;
+      --g12: 30px;
+      --rc: 10px;
+    }
+  }
+
+  html {
+    height: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    margin: 0;
+    background-color: theme('colors.bg');
+    font-family: theme('fontFamily.sans');
+    color: theme('colors.dark');
+    font-size: var(--fs-body);
+    line-height: 140%;
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: theme('colors.dark');
+    margin: 0;
+  }
+  h1 {
+    font-size: var(--fs-h1);
+    line-height: 105%;
+    font-weight: 600;
+  }
+  h2 {
+    font-size: var(--fs-h2);
+    line-height: 110%;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: var(--fs-h3);
+    line-height: 110%;
+    font-weight: 600;
+  }
+  h4 {
+    font-size: var(--fs-h4);
+    line-height: 115%;
+    font-weight: 500;
+  }
+  h5 {
+    font-size: var(--fs-h5);
+    line-height: 120%;
+    font-weight: 500;
+  }
+  h6 {
+    font-size: var(--fs-h6);
+    line-height: 130%;
+    font-weight: 500;
+  }
+
+  p {
+    color: theme('colors.copy');
+    font-size: var(--fs-body);
+    line-height: 140%;
+    margin: 0;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: theme('colors.copy');
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  ol {
+    margin: 0 0 10px;
+    padding-left: 40px;
+    list-style: decimal;
+  }
+
+  img,
+  video {
+    display: inline-block;
+    vertical-align: middle;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .container-l {
+    @apply mx-auto block w-full max-w-container px-ci tab:max-w-none;
+  }
+
+  .tag-text {
+    @apply text-body-s font-medium uppercase text-primary;
+  }
+
+  .text-field {
+    @apply block h-[52px] w-full rounded-r1 border-0 bg-white p-[10px] text-body text-black outline-none;
+    line-height: 1.42857;
+  }
+  .text-field::placeholder {
+    @apply text-body-s text-copy;
+  }
+
+  .submit-button {
+    @apply w-full cursor-pointer rounded-r1 bg-primary px-6 py-3 text-white transition duration-300 ease-glide hover:bg-black active:scale-[0.98];
+  }
+
+  /* Split-text hover: every character slides up one line, one after another. Leaving has no
+     stagger, so sweeping across a row of links never leaves letters trailing behind. */
+  .split-row {
+    display: block;
+    white-space: nowrap;
+  }
+  .split-char {
+    display: inline-block;
+    white-space: pre;
+    transition: transform 0.45s theme('transitionTimingFunction.glide');
+  }
+  .group:hover .split-char {
+    transform: translateY(-100%);
+    transition-delay: calc(var(--i) * 14ms);
+  }
+
+  .bg-video {
+    @apply relative overflow-hidden;
+  }
+  .bg-video > video {
+    @apply absolute inset-0 h-full w-full object-cover;
+    z-index: -100;
+  }
+
+  .rich-text h2 {
+    font-size: var(--fs-h3);
+    line-height: 110%;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 767px) {
+    .rich-text h2 {
+      margin-bottom: 10px;
+    }
+  }
+  .rich-text p:empty::before {
+    content: '\200d';
+  }
+}
+
+/* Entrances (Reveal.jsx, SplitText.jsx). Only opacity and transform change, so the browser runs them
+   off the main thread and they stay smooth while a page renders or a video starts. */
+[data-reveal],
+[data-split] > span {
+  --from: translateY(28px);
+  --time: 0.9s;
+  opacity: 0;
+}
+[data-reveal='zoom'] {
+  --from: scale(1.1);
+  --time: 1.4s;
+}
+[data-reveal='flip'] {
+  --from: perspective(900px) rotateY(50deg) scale(0.9);
+  --time: 1.2s;
+}
+[data-reveal='tilt'] {
+  --from: perspective(1200px) translateY(56px) rotateX(18deg);
+  --time: 1.4s;
+}
+[data-reveal='drop'] {
+  --from: translateY(-100%);
+}
+[data-reveal='fade'] {
+  --from: none;
+  --time: 1.2s;
+}
+[data-split] > span {
+  --from: translateY(0.6em);
+  display: inline-block;
+}
+
+[data-reveal][data-in],
+[data-split][data-in] > span {
+  opacity: 1;
+  animation: reveal var(--time) theme('transitionTimingFunction.glide') calc(var(--delay) + var(--i, 0) * 50ms) backwards;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+}
+
+/* Page change (usePageTransition.js). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
